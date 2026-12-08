@@ -1,6 +1,0 @@
-pyspark>=4.0
-pandas
-numpy
-matplotlib
-pyarrow
-python-docx
