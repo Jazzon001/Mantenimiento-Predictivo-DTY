@@ -1,0 +1,33 @@
+{
+  "supuestos": {
+    "precio_usd_kg": 1.58,
+    "margen_contrib_usd_kg": 0.55,
+    "perdida_kg_defectuoso_usd": 0.79,
+    "costo_reparacion_usd": 180.0,
+    "costo_inspeccion_usd": 25.0,
+    "eficacia_prevencion": 0.5,
+    "duracion_correctivo_min": 115.3,
+    "kg_por_min": 1.252,
+    "defecto_referencia": 0.032
+  },
+  "costo_por_correctivo_usd": 259.0,
+  "eventos_junio": 81,
+  "correctivos_junio_sig": 26,
+  "kg_defecto_exceso_junio": 3096.0,
+  "costo_eventos_junio_usd": 9191.0,
+  "costo_eventos_detectados_usd": 9125.0,
+  "pct_costo_detectado": 99.3,
+  "alertas_junio": 115,
+  "costo_inspecciones_usd": 2875.0,
+  "ahorro_neto_mes_usd": {
+    "30%": -138.0,
+    "50%": 1687.0,
+    "70%": 3512.0
+  },
+  "ahorro_neto_anual_usd": {
+    "30%": -1651.0,
+    "50%": 20249.0,
+    "70%": 42148.0
+  },
+  "alertas_por_dia": 3.8
+}

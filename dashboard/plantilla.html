@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTEXA Riesgo Predictivo</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--tx:#17202a;--tx2:#5d6b7a;--line:#e3e8ee;--az:#257de0;--nar:#f47230;--ver:#00a37a;--amar:#f2b705;--roj:#d9480f;--gr:#b8c4d0;--nav:#14213d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#18202b;--tx:#e8edf3;--tx2:#9aa8b7;--line:#2a3542;--gr:#4b5866;--nav:#0b1220}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#18202b;--tx:#e8edf3;--tx2:#9aa8b7;--line:#2a3542;--gr:#4b5866;--nav:#0b1220}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:14px}
+header{background:var(--nav);color:#fff;padding:18px 28px 0}
+header h1{margin:0;font-size:22px;font-weight:700}
+header p{margin:4px 0 12px;color:#b9c4d4;font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#c9d3e0;border:0;padding:10px 16px;font-size:14px;cursor:pointer;border-radius:8px 8px 0 0;font-family:inherit}
+nav button.on{background:var(--bg);color:var(--tx);font-weight:600}
+main{padding:20px 28px 40px;max-width:1320px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.kpi .v{font-size:26px;font-weight:700;line-height:1.1;white-space:nowrap}
+.kpi .l{color:var(--tx2);font-size:12px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}main{padding:16px}header{padding:16px 16px 0}}
+.card{background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--line);margin-bottom:16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 4px}
+.card .sub{color:var(--tx2);font-size:12.5px;margin:0 0 12px}
+.maqs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:700px){.maqs{grid-template-columns:repeat(2,1fr)}}
+.maq{border-radius:10px;padding:12px;border:1px solid var(--line);position:relative}
+.maq .id{font-weight:700;font-size:16px}
+.maq .pr{font-size:26px;font-weight:700;margin:4px 0}
+.maq .ac{font-size:12px;color:var(--tx2);min-height:32px}
+.maq .real{font-size:11.5px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ctl label{font-size:13px;color:var(--tx2)}
+input[type=range]{width:260px;max-width:100%}
+select{padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-family:inherit}
+.heat{display:grid;gap:2px;font-size:10.5px;overflow-x:auto}
+.heat div{height:22px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.heat .rl{justify-content:flex-start;font-weight:600;font-size:12px;padding-right:6px}
+.chart{position:relative;height:280px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#000;color:#fff;text-align:left;padding:7px 8px;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel td{font-weight:700}
+.big{font-size:34px;font-weight:700}
+.note{font-size:12px;color:var(--tx2);margin-top:8px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--tx2);margin-top:8px;flex-wrap:wrap}
+.reco li{margin-bottom:6px}
+footer{color:var(--tx2);font-size:12px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>UTEXA · Mantenimiento predictivo de la línea DTY</h1>
+  <p>Riesgo de evento crítico (defecto &gt; 5% o paro correctivo) en el siguiente turno · 8 máquinas Barmag · prueba: junio 2026 · datos simulados</p>
+  <nav id="nav">
+    <button class="on" data-t="t1">Semáforo de riesgo</button>
+    <button data-t="t2">Desempeño del modelo</button>
+    <button data-t="t3">Simulador de decisiones y valor</button>
+    <button data-t="t4">Datos y EDA</button>
+  </nav>
+</header>
+<main>
+<!-- ============ TAB 1 ============ -->
+<section class="tab on" id="t1">
+  <div class="kpis" id="kpis1"></div>
+  <div class="card">
+    <h2>Semáforo por máquina al cierre del turno</h2>
+    <p class="sub">Mueva el control para recorrer los 90 turnos de junio. El color es la probabilidad que calcula el modelo; abajo se compara con lo que pasó de verdad en el turno siguiente.</p>
+    <div class="ctl">
+      <label>Turno: <b id="lblTurno"></b></label>
+      <input type="range" id="slTurno" min="0" max="89" value="0">
+      <button id="btnPlay" style="padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer">▶ Reproducir</button>
+    </div>
+    <div class="maqs" id="maqs"></div>
+    <div class="leg"><span><span class="dot" style="background:var(--roj)"></span>Rojo: riesgo ≥ umbral del modelo → inspeccionar antes del siguiente turno</span><span><span class="dot" style="background:var(--amar)"></span>Amarillo: riesgo ≥ 10% → vigilar</span><span><span class="dot" style="background:var(--ver)"></span>Verde: operación normal</span></div>
+  </div>
+  <div class="card">
+    <h2>Mapa de riesgo de junio (probabilidad máxima del día)</h2>
+    <p class="sub">Cada celda es una máquina en un día. El círculo marca los días en que realmente ocurrió un evento crítico en el turno siguiente.</p>
+    <div class="heat" id="heat"></div>
+  </div>
+  <div class="card">
+    <h2>Resumen por máquina (junio)</h2>
+    <table id="tblMaq"></table>
+  </div>
+</section>
+<!-- ============ TAB 2 ============ -->
+<section class="tab" id="t2">
+  <div class="kpis" id="kpis2"></div>
+  <div class="grid2">
+    <div class="card"><h2>Comparación de modelos (junio, datos no vistos)</h2><p class="sub">Los tres modelos se entrenaron con Spark MLlib; la regla simple es lo que haría un supervisor sin modelo.</p><div class="chart"><canvas id="chModelos"></canvas></div></div>
+    <div class="card"><h2>Curva precisión-recall</h2><p class="sub">Cuanto más arriba y a la derecha, mejor. El azar estaría en 0.11.</p><div class="chart"><canvas id="chPR"></canvas></div></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h2>Variables que más pesan (Random Forest)</h2><p class="sub">La vibración y su tendencia explican más de la mitad de la decisión del modelo.</p><div class="chart" style="height:330px"><canvas id="chImp"></canvas></div></div>
+    <div class="card"><h2>Matriz de confusión (junio)</h2><p class="sub">Random Forest con umbral elegido en mayo.</p><div id="cm"></div></div>
+  </div>
+  <div class="card"><h2>Tabla de métricas</h2><table id="tblMet"></table><p class="note">Partición temporal: entrenamiento enero–abril, validación mayo (elegir hiperparámetros y umbral), prueba junio. El modelo final se reentrenó con enero–mayo y se evaluó una sola vez en junio.</p></div>
+</section>
+<!-- ============ TAB 3 ============ -->
+<section class="tab" id="t3">
+  <div class="card">
+    <h2>Simulador: ¿con qué umbral conviene alertar?</h2>
+    <p class="sub">Cambie el umbral de alerta y los supuestos de costo. Todo se recalcula con las 712 predicciones reales del modelo en junio.</p>
+    <div class="ctl">
+      <label>Umbral de alerta: <b id="vUm"></b></label><input type="range" id="slUm" min="0.02" max="0.95" step="0.01">
+      <label>Eficacia de la prevención: <b id="vEf"></b></label><input type="range" id="slEf" min="0.1" max="1" step="0.05" value="0.5">
+      <label>Costo por inspección (US$): <b id="vIn"></b></label><input type="range" id="slIn" min="5" max="80" step="5" value="25">
+    </div>
+    <div class="kpis" id="kpis3"></div>
+    <div class="grid2">
+      <div><div class="chart"><canvas id="chSim"></canvas></div></div>
+      <div>
+        <h2 style="font-size:15px">Decisiones que habilita</h2>
+        <ul class="reco">
+          <li><b>Mantenimiento:</b> al cierre de cada turno revisa las máquinas en rojo (≈3.8 alertas al día con el umbral recomendado) y prioriza por probabilidad.</li>
+          <li><b>Supervisor de turno:</b> si una máquina en rojo entra al turno 3, programa la inspección antes de las 22:00; de noche los paros duran 147 min contra 90–105 de día.</li>
+          <li><b>Gerencia:</b> M-05 concentra 49 de 115 alertas de junio y 25 de 81 eventos: candidata a overhaul o reemplazo de rodamientos.</li>
+          <li><b>Calidad:</b> una alerta también avisa de lotes con defecto alto; se puede segregar el hilo del turno siguiente.</li>
+        </ul>
+        <p class="note" id="supNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ TAB 4 ============ -->
+<section class="tab" id="t4">
+  <div class="kpis" id="kpis4"></div>
+  <div class="grid2">
+    <div class="card"><h2>Tasa de defecto por máquina (ene–jun)</h2><div class="chart"><canvas id="chDef"></canvas></div></div>
+    <div class="card"><h2>Tiempo muerto promedio por turno (min)</h2><div class="chart"><canvas id="chTM"></canvas></div></div>
+    <div class="card"><h2>% de turnos seguidos de un evento crítico, por mes</h2><div class="chart"><canvas id="chMes"></canvas></div></div>
+    <div class="card"><h2>Paros correctivos por causa</h2><div class="chart"><canvas id="chCausa"></canvas></div></div>
+  </div>
+  <div class="card"><h2>Flujo de datos (arquitectura medallón en PySpark)</h2><table id="tblFlujo"></table></div>
+</section>
+</main>
+<footer>Proyecto final · Ciencia de Datos II · CEUTEC · Jasson Enrique Reyes Lemus (62021040) · Datos simulados con semilla 62021040</footer>
+<script>/*CHARTJS*/</script>
+<script>
+const D = /*DATA*/;
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (x, d=0) => Number(x).toLocaleString('es-HN', {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (x, d=0) => fmt(x*100, d) + '%';
+const EL = D.elegido, MR = D.metricas[EL].prueba_junio, UM = MR.umbral;
+const NOM = {lr:'Regresión logística', rf:'Random Forest', gbt:'GBT', regla_defecto:'Regla defecto > 5%'};
+Chart.defaults.font.family = '"Segoe UI",Calibri,Arial,sans-serif';
+Chart.defaults.color = css('--tx2'); Chart.defaults.borderColor = css('--line');
+function kpis(el, arr){ $(el).innerHTML = arr.map(([v,l,c]) => `<div class="kpi"><div class="v" style="color:${c||'var(--tx)'}">${v}</div><div class="l">${l}</div></div>`).join(''); }
+
+// navegación
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === b.dataset.t));
+  try { localStorage.setItem('utexa_tab', b.dataset.t); } catch(e) {}
+});
+try { const t = localStorage.getItem('utexa_tab'); if (t) document.querySelector(`#nav button[data-t="${t}"]`)?.click(); } catch(e) {}
+
+// ---------- TAB 1
+const V = D.valor;
+kpis('kpis1', [
+  [pct(MR.recall), `de los eventos críticos de junio anticipados (${MR.tp} de ${MR.tp+MR.fn})`, 'var(--ver)'],
+  [pct(MR.precision), `de las alertas fueron eventos reales (${MR.tp} de ${MR.alertas})`],
+  [fmt(V.alertas_por_dia,1), 'alertas por día para 8 máquinas'],
+  [fmt(MR.pr_auc,2), 'PR-AUC en junio (azar = 0.11)'],
+  ['US$ ' + fmt(V.ahorro_neto_mes_usd['50%']), 'ahorro neto estimado por mes (supuestos en pestaña 3)', 'var(--ver)']
+]);
+const maqs = [...new Set(D.turnos.map(t => t.maquina_id))].sort();
+const claves = [...new Set(D.turnos.map(t => t.fecha + '|' + t.turno))].sort();
+const idx = {}; D.turnos.forEach(t => idx[t.maquina_id + '|' + t.fecha + '|' + t.turno] = t);
+$('slTurno').max = claves.length - 1;
+const color = p => p >= UM ? css('--roj') : p >= 0.10 ? css('--amar') : css('--ver');
+const accion = p => p >= UM ? 'Inspeccionar antes del siguiente turno' : p >= 0.10 ? 'Vigilar sensores' : 'Operación normal';
+function pintaTurno(i){
+  const [f, tu] = claves[i].split('|');
+  const d = new Date(f + 'T12:00:00');
+  $('lblTurno').textContent = d.toLocaleDateString('es-HN', {weekday:'short', day:'numeric', month:'short'}) + ' · turno ' + parseInt(tu);
+  $('maqs').innerHTML = maqs.map(m => {
+    const t = idx[m + '|' + f + '|' + tu]; if (!t) return '';
+    const c = color(t.p);
+    const real = t.label ? `<span style="color:var(--roj)">● Evento real en el siguiente turno</span> (${t.correctivo_sig ? 'paro correctivo' : 'defecto ' + pct(t.tasa_defecto_sig,1)})` : '<span style="color:var(--tx2)">○ Siguiente turno normal</span>';
+    return `<div class="maq" style="background:${c}1f;border-color:${c}"><div class="id"><span class="dot" style="background:${c}"></span>${m}</div><div class="pr" style="color:${c}">${pct(t.p)}</div><div class="ac">${accion(t.p)}</div><div class="real">${real}</div></div>`;
+  }).join('');
+}
+$('slTurno').oninput = e => pintaTurno(+e.target.value); pintaTurno(0);
+let timer = null;
+$('btnPlay').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $('btnPlay').textContent = '▶ Reproducir'; return; }
+  $('btnPlay').textContent = '❚❚ Pausa';
+  timer = setInterval(() => { const s = $('slTurno'); s.value = (+s.value + 1) % claves.length; pintaTurno(+s.value); }, 700);
+};
+// heatmap
+const dias = [...new Set(D.turnos.map(t => t.fecha))].sort();
+const hm = $('heat'); hm.style.gridTemplateColumns = `48px repeat(${dias.length}, minmax(18px,1fr))`;
+let h = '<div></div>' + dias.map(d => `<div style="color:var(--tx2)">${+d.slice(8)}</div>`).join('');
+const mix = p => { const a = [238,243,249], b = [217,72,15]; return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*Math.min(1,p))).join(',')})`; };
+maqs.forEach(m => {
+  h += `<div class="rl">${m}</div>`;
+  dias.forEach(d => {
+    const ts = D.turnos.filter(t => t.maquina_id === m && t.fecha === d);
+    const p = Math.max(...ts.map(t => t.p)), ev = ts.some(t => t.label);
+    h += `<div title="${m} ${d}: riesgo máx ${pct(p)}${ev ? ' · evento real' : ''}" style="background:${mix(p)};color:${p>0.55?'#fff':'#333'}">${ev ? '●' : ''}</div>`;
+  });
+});
+hm.innerHTML = h;
+$('tblMaq').innerHTML = '<tr><th>Máquina</th><th>Eventos reales</th><th>Detectados</th><th>Alertas</th><th>Riesgo medio</th><th>Defecto medio</th><th>Riesgo último turno</th></tr>' +
+  D.maquinas.map(r => `<tr><td><span class="dot" style="background:${color(r.riesgo_ultimo)}"></span>${r.maquina_id}</td><td class="n">${r.eventos}</td><td class="n">${r.detectados}</td><td class="n">${r.alertas}</td><td class="n">${pct(r.riesgo_medio,1)}</td><td class="n">${pct(r.defecto,1)}</td><td class="n">${pct(r.riesgo_ultimo,1)}</td></tr>`).join('');
+
+// ---------- TAB 2
+kpis('kpis2', [[`<span style="font-size:21px">${NOM[EL]}</span>`, 'modelo elegido (mayor PR-AUC en mayo)'], [fmt(MR.pr_auc,2), 'PR-AUC junio'], [fmt(MR.roc_auc,2), 'ROC-AUC junio'], [pct(MR.recall), 'recall'], [pct(MR.precision), 'precisión'], [fmt(MR.f1,2), 'F1']]);
+const ks = ['regla_defecto','lr','rf','gbt'], cols = {regla_defecto:css('--gr'), lr:'#8fb8e8', rf:css('--nar'), gbt:css('--az')};
+new Chart($('chModelos'), {type:'bar', data:{labels:['Recall','Precisión','F1','PR-AUC'], datasets: ks.map(k => ({label:NOM[k], backgroundColor:cols[k], data:['recall','precision','f1','pr_auc'].map(m => D.metricas[k].prueba_junio[m])}))},
+  options:{maintainAspectRatio:false, scales:{y:{min:0,max:1}}, plugins:{legend:{position:'bottom'}}}});
+new Chart($('chPR'), {type:'line', data:{datasets: ['lr','gbt','rf'].map(k => ({label:`${NOM[k]} (${fmt(D.metricas[k].prueba_junio.pr_auc,2)})`, borderColor:cols[k], borderWidth:k===EL?3:1.6, pointRadius:0, stepped:true,
+  data:D.curvas[k].recall.map((r,i) => ({x:r, y:D.curvas[k].precision[i]}))}))},
+  options:{maintainAspectRatio:false, parsing:false, scales:{x:{type:'linear',min:0,max:1,title:{display:true,text:'Recall'}}, y:{min:0,max:1.02,title:{display:true,text:'Precisión'}}}, plugins:{legend:{position:'bottom'}}}});
+new Chart($('chImp'), {type:'bar', data:{labels:D.importancia.map(r => r.variable), datasets:[{data:D.importancia.map(r => +(r.valor*100).toFixed(1)), backgroundColor:D.importancia.map((r,i) => i<4?css('--nar'):css('--az'))}]},
+  options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{title:{display:true,text:'% de importancia'}}}}});
+$('cm').innerHTML = `<table style="text-align:center"><tr><th></th><th>Sin alerta</th><th>Alerta</th></tr>
+<tr><td><b>Real normal</b></td><td><span class="big">${MR.tn}</span><br><small>correcto</small></td><td style="background:${css('--nar')}22"><span class="big">${MR.fp}</span><br><small>falsa alarma</small></td></tr>
+<tr><td><b>Real evento</b></td><td style="background:${css('--roj')}22"><span class="big">${MR.fn}</span><br><small>no detectado</small></td><td style="background:${css('--ver')}22"><span class="big">${MR.tp}</span><br><small>detectado</small></td></tr></table>`;
+$('tblMet').innerHTML = '<tr><th>Modelo</th><th>Umbral</th><th>PR-AUC</th><th>ROC-AUC</th><th>Recall</th><th>Precisión</th><th>F1</th><th>Alertas</th><th>Detectados</th><th>No detectados</th></tr>' +
+  ks.map(k => { const m = D.metricas[k].prueba_junio; return `<tr class="${k===EL?'sel':''}"><td>${NOM[k]}${k===EL?' ★':''}</td><td class="n">${k==='regla_defecto'?'—':fmt(m.umbral,2)}</td><td class="n">${m.pr_auc==null?'—':fmt(m.pr_auc,3)}</td><td class="n">${m.roc_auc==null?'—':fmt(m.roc_auc,3)}</td><td class="n">${pct(m.recall,1)}</td><td class="n">${pct(m.precision,1)}</td><td class="n">${fmt(m.f1,3)}</td><td class="n">${m.alertas}</td><td class="n">${m.tp}</td><td class="n">${m.fn}</td></tr>`; }).join('');
+
+// ---------- TAB 3
+$('slUm').value = UM;
+const sup = V.supuestos;
+$('supNote').innerHTML = `Supuestos (del autor): precio del hilo DTY US$ ${sup.precio_usd_kg}/kg (referencia de mercado nov-2026), margen de contribución US$ ${sup.margen_contrib_usd_kg}/kg, pérdida de US$ ${sup.perdida_kg_defectuoso_usd} por kg defectuoso (se vende como segunda), reparación correctiva US$ ${sup.costo_reparacion_usd} + ${fmt(sup.duracion_correctivo_min)} min de producción perdida (US$ ${fmt(V.costo_por_correctivo_usd)} por paro). Costo de eventos de junio: US$ ${fmt(V.costo_eventos_junio_usd)}.`;
+let chSim;
+function simula(){
+  const u = +$('slUm').value, ef = +$('slEf').value, ci = +$('slIn').value;
+  $('vUm').textContent = pct(u); $('vEf').textContent = pct(ef); $('vIn').textContent = ci;
+  let tp=0, fp=0, fn=0, cd=0, ct=0;
+  D.turnos.forEach(t => { const a = t.p >= u; ct += t.costo_evento; if (a && t.label) {tp++; cd += t.costo_evento;} else if (a) fp++; else if (t.label) fn++; });
+  const al = tp + fp, ah = cd*ef - al*ci;
+  kpis('kpis3', [[pct(tp/(tp+fn)), `eventos anticipados (${tp} de ${tp+fn})`, 'var(--ver)'], [al ? pct(tp/al) : '—', 'alertas correctas'], [fmt(al/30,1), 'alertas por día'], [fn, 'eventos no detectados', 'var(--roj)'],
+    ['US$ ' + fmt(ah), 'ahorro neto del mes', ah >= 0 ? 'var(--ver)' : 'var(--roj)'], ['US$ ' + fmt(ah*12), 'ahorro neto anualizado']]);
+  const data = [ct, cd, cd*ef, al*ci, ah];
+  if (!chSim) chSim = new Chart($('chSim'), {type:'bar', data:{labels:['Costo eventos junio','Anticipado por el modelo','Evitado','Costo inspecciones','Ahorro neto'], datasets:[{data, backgroundColor:[css('--gr'), css('--az'), css('--az'), css('--nar'), css('--ver')]}]},
+    options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{title:{display:true,text:'US$'}}}}});
+  else { chSim.data.datasets[0].data = data; chSim.data.datasets[0].backgroundColor[4] = ah >= 0 ? css('--ver') : css('--roj'); chSim.update(); }
+}
+['slUm','slEf','slIn'].forEach(i => $(i).oninput = simula); simula();
+
+// ---------- TAB 4
+const E = D.eda, Q = D.calidad;
+kpis('kpis4', [[fmt(Q.bronze_filas), 'lecturas de sensores (bronze)'], [fmt(Q.silver_filas), 'lecturas limpias (silver)'], [fmt(Q.gold_filas), 'turnos máquina (gold)'], [pct(E.positivos_pct/100,1), 'turnos seguidos de evento crítico'], [fmt(Q.paros_por_tipo.Correctivo), 'paros correctivos']]);
+const dm = Object.entries(E.defecto_maquina);
+new Chart($('chDef'), {type:'bar', data:{labels:dm.map(x=>x[0]), datasets:[{data:dm.map(x=>x[1]), backgroundColor:dm.map(x => x[0]==='M-05'?css('--nar'):css('--az'))}]}, options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{title:{display:true,text:'% defectuoso'}}}}});
+new Chart($('chTM'), {type:'bar', data:{labels:['Turno 1','Turno 2','Turno 3'], datasets:[{data:Object.values(E.tm_turno), backgroundColor:[css('--az'),css('--az'),css('--nar')]}]}, options:{maintainAspectRatio:false, plugins:{legend:{display:false}}}});
+const pmz = Object.entries(E.positivos_mes);
+new Chart($('chMes'), {type:'line', data:{labels:pmz.map(x=>x[0]), datasets:[{data:pmz.map(x=>x[1]), borderColor:css('--nar'), backgroundColor:css('--nar'), tension:.3}]}, options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{min:0}}}});
+const ca = Object.entries(E.n_correctivos_tipo);
+new Chart($('chCausa'), {type:'bar', data:{labels:ca.map(x=>x[0]), datasets:[{data:ca.map(x=>x[1]), backgroundColor:css('--az')}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}}});
+$('tblFlujo').innerHTML = `<tr><th>Capa</th><th>Contenido</th><th>Filas</th></tr>
+<tr><td>Bronze</td><td>CSV.gz de sensores (PLC/SCADA) cada 2 min, MES y CMMS tal como llegan</td><td class="n">${fmt(Q.bronze_filas)}</td></tr>
+<tr><td>Silver</td><td>IDs y fechas estandarizados, ${fmt(Q.duplicados_eliminados)} duplicados eliminados, ${fmt(Q.ids_corregidos)} IDs corregidos, ${fmt(Q.lecturas_sensor_congelado)} lecturas de sensor congelado anuladas, imputación ≤ 10 min. Parquet por mes</td><td class="n">${fmt(Q.silver_filas)}</td></tr>
+<tr><td>Gold</td><td>Tabla máquina-turno: 28 variables agregadas + objetivo del turno siguiente</td><td class="n">${fmt(Q.gold_filas)}</td></tr>
+<tr><td>Modelo</td><td>Spark MLlib: regresión logística, Random Forest y GBT; partición temporal ene–abr / may / jun</td><td class="n">${fmt(D.particion.test.filas)} turnos de prueba</td></tr>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "lr": {
+    "modelo": "Regresión logística",
+    "hiperparametros": {
+      "regParam": 0.001,
+      "elasticNetParam": 0.5
+    },
+    "validacion_mayo": {
+      "umbral": 0.4613,
+      "pr_auc": 0.9073,
+      "roc_auc": 0.9691,
+      "precision": 0.6953,
+      "recall": 0.899,
+      "f1": 0.7841,
+      "f2": 0.8492,
+      "tp": 89,
+      "fp": 39,
+      "fn": 10,
+      "tn": 606,
+      "alertas": 128
+    },
+    "prueba_junio": {
+      "umbral": 0.4613,
+      "pr_auc": 0.8654,
+      "roc_auc": 0.9339,
+      "precision": 0.6604,
+      "recall": 0.8642,
+      "f1": 0.7487,
+      "f2": 0.814,
+      "tp": 70,
+      "fp": 36,
+      "fn": 11,
+      "tn": 595,
+      "alertas": 106
+    }
+  },
+  "rf": {
+    "modelo": "Random Forest",
+    "hiperparametros": {
+      "numTrees": 300,
+      "maxDepth": 10,
+      "minInstancesPerNode": 5
+    },
+    "validacion_mayo": {
+      "umbral": 0.2495,
+      "pr_auc": 0.9375,
+      "roc_auc": 0.9796,
+      "precision": 0.662,
+      "recall": 0.9495,
+      "f1": 0.7801,
+      "f2": 0.8736,
+      "tp": 94,
+      "fp": 48,
+      "fn": 5,
+      "tn": 597,
+      "alertas": 142
+    },
+    "prueba_junio": {
+      "umbral": 0.2495,
+      "pr_auc": 0.9372,
+      "roc_auc": 0.9853,
+      "precision": 0.6609,
+      "recall": 0.9383,
+      "f1": 0.7755,
+      "f2": 0.8656,
+      "tp": 76,
+      "fp": 39,
+      "fn": 5,
+      "tn": 592,
+      "alertas": 115
+    }
+  },
+  "gbt": {
+    "modelo": "Gradient Boosted Trees",
+    "hiperparametros": {
+      "maxIter": 100,
+      "maxDepth": 3,
+      "stepSize": 0.05
+    },
+    "validacion_mayo": {
+      "umbral": 0.6739,
+      "pr_auc": 0.9367,
+      "roc_auc": 0.9808,
+      "precision": 0.88,
+      "recall": 0.8889,
+      "f1": 0.8844,
+      "f2": 0.8871,
+      "tp": 88,
+      "fp": 12,
+      "fn": 11,
+      "tn": 633,
+      "alertas": 100
+    },
+    "prueba_junio": {
+      "umbral": 0.6739,
+      "pr_auc": 0.9267,
+      "roc_auc": 0.9792,
+      "precision": 0.8354,
+      "recall": 0.8148,
+      "f1": 0.825,
+      "f2": 0.8189,
+      "tp": 66,
+      "fp": 13,
+      "fn": 15,
+      "tn": 618,
+      "alertas": 79
+    }
+  },
+  "regla_defecto": {
+    "modelo": "Regla simple: defecto del turno actual > 5%",
+    "prueba_junio": {
+      "umbral": 0.5,
+      "pr_auc": null,
+      "roc_auc": null,
+      "precision": 0.6543,
+      "recall": 0.6543,
+      "f1": 0.6543,
+      "f2": 0.6543,
+      "tp": 53,
+      "fp": 28,
+      "fn": 28,
+      "tn": 603,
+      "alertas": 81
+    }
+  },
+  "particion": {
+    "train": {
+      "filas": 2880,
+      "positivos": 351,
+      "pct_positivos": 12.2
+    },
+    "val": {
+      "filas": 744,
+      "positivos": 99,
+      "pct_positivos": 13.3
+    },
+    "test": {
+      "filas": 712,
+      "positivos": 81,
+      "pct_positivos": 11.4
+    }
+  },
+  "segundos_entrenamiento": 154.4,
+  "variables": [
+    "temp_calentador_c_media",
+    "tension_t1_cn_media",
+    "tension_t2_cn_media",
+    "velocidad_m_min_media",
+    "vibracion_mm_s_media",
+    "presion_aire_bar_media",
+    "consumo_kw_media",
+    "humedad_rel_pct_media",
+    "temp_calentador_c_std",
+    "tension_t1_cn_std",
+    "vibracion_mm_s_std",
+    "presion_aire_bar_std",
+    "vibracion_mm_s_max",
+    "vibracion_mm_s_p95",
+    "temp_desvio_max",
+    "vibracion_pendiente_h",
+    "temp_pendiente_h",
+    "lecturas_operando",
+    "Produccion_kg",
+    "tasa_defecto",
+    "TiempoMuerto_min",
+    "n_correctivos",
+    "n_paros_operativos",
+    "turno",
+    "fin_de_semana",
+    "AnioInstalacion",
+    "tasa_defecto_lag1",
+    "vibracion_media_lag1"
+  ],
+  "modelo_elegido": "rf"
+}
