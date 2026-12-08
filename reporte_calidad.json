@@ -1,0 +1,66 @@
+{
+  "bronze_filas": 1045507,
+  "ids_corregidos": 21038,
+  "fechas_formato_alterno": 10430,
+  "fechas_invalidas": 0,
+  "duplicados_eliminados": 3127,
+  "nulos_origen": {
+    "temp_calentador_c": 6200,
+    "tension_t1_cn": 6352,
+    "tension_t2_cn": 6266,
+    "velocidad_m_min": 6113,
+    "vibracion_mm_s": 6416,
+    "presion_aire_bar": 6115,
+    "consumo_kw": 6079,
+    "humedad_rel_pct": 6267
+  },
+  "fuera_de_rango": {
+    "temp_calentador_c": 1208,
+    "tension_t1_cn": 0,
+    "tension_t2_cn": 0,
+    "velocidad_m_min": 0,
+    "vibracion_mm_s": 799,
+    "presion_aire_bar": 0,
+    "consumo_kw": 0,
+    "humedad_rel_pct": 0
+  },
+  "lecturas_sensor_congelado": 691,
+  "nulos_antes_imputar": {
+    "temp_calentador_c": 7408,
+    "tension_t1_cn": 6352,
+    "tension_t2_cn": 6266,
+    "velocidad_m_min": 6113,
+    "vibracion_mm_s": 7215,
+    "presion_aire_bar": 6806,
+    "consumo_kw": 6079,
+    "humedad_rel_pct": 6267
+  },
+  "nulos_despues_imputar": {
+    "temp_calentador_c": 0,
+    "tension_t1_cn": 0,
+    "tension_t2_cn": 0,
+    "velocidad_m_min": 0,
+    "vibracion_mm_s": 0,
+    "presion_aire_bar": 686,
+    "consumo_kw": 0,
+    "humedad_rel_pct": 0
+  },
+  "huecos": [
+    {
+      "maquina_id": "M-03",
+      "reanuda": "2026-03-14 14:00:00",
+      "dt": 362.0
+    }
+  ],
+  "silver_filas": 1042380,
+  "mes_filas": 4348,
+  "mes_duplicados": 4,
+  "mes_defectuoso_nulo": 7,
+  "paros_por_tipo": {
+    "Preventivo": 48,
+    "Correctivo": 171,
+    "Operativo": 8850
+  },
+  "gold_filas": 4336,
+  "gold_positivos": 531
+}

@@ -1,0 +1,193 @@
+{
+ "gold_filas": 4336,
+ "gold_cols": 39,
+ "silver_filas": 1042380,
+ "positivos_pct": 12.2,
+ "defecto_maquina": {
+  "M-01": 3.27,
+  "M-02": 3.16,
+  "M-03": 3.41,
+  "M-04": 3.01,
+  "M-05": 5.59,
+  "M-06": 2.99,
+  "M-07": 3.34,
+  "M-08": 3.19
+ },
+ "defecto_otras": 3.2,
+ "tm_turno": {
+  "1": 35.9,
+  "2": 26.3,
+  "3": 50.5
+ },
+ "dur_correctivo_turno": {
+  "1": 104.6,
+  "2": 90.0,
+  "3": 147.3
+ },
+ "dur_operativo_turno": {
+  "1": 12.4,
+  "2": 12.3,
+  "3": 18.8
+ },
+ "prod_semana": 577.0,
+ "prod_finde": 498.0,
+ "dif_finde_pct": -13.7,
+ "n_correctivos_tipo": {
+  "Calentador": 47,
+  "Tensión": 44,
+  "Aire/Entrelazado": 41,
+  "Rodamiento": 39
+ },
+ "firma_Calentador": {
+  "h-47": 0.578,
+  "h-1": 7.523,
+  "n": 47
+ },
+ "firma_Tensión": {
+  "h-47": 0.492,
+  "h-1": 3.041,
+  "n": 44
+ },
+ "firma_Rodamiento": {
+  "h-47": 2.076,
+  "h-1": 5.517,
+  "n": 39
+ },
+ "firma_Aire/Entrelazado": {
+  "h-47": 3.498,
+  "h-1": 2.999,
+  "n": 41
+ },
+ "corr_objetivo": {
+  "presion_aire_bar_media": -0.332,
+  "turno": -0.05,
+  "velocidad_m_min_media": -0.03,
+  "fin_de_semana": -0.011,
+  "humedad_rel_pct_media": -0.008,
+  "TiempoMuerto_min": -0.005,
+  "n_paros_operativos": 0.002,
+  "presion_aire_bar_std": 0.107,
+  "temp_calentador_c_std": 0.149,
+  "consumo_kw_media": 0.149,
+  "tension_t1_cn_std": 0.206,
+  "vibracion_pendiente_h": 0.226,
+  "temp_desvio_max": 0.261,
+  "vibracion_mm_s_max": 0.3,
+  "vibracion_mm_s_media": 0.345,
+  "tasa_defecto": 0.527
+ },
+ "mediana_vibracion_mm_s_max": [
+  2.341,
+  2.548
+ ],
+ "mediana_tension_t1_cn_std": [
+  0.501,
+  0.51
+ ],
+ "mediana_tasa_defecto": [
+  0.0259,
+  0.0675
+ ],
+ "positivos_maquina": {
+  "M-01": 10.9,
+  "M-02": 9.4,
+  "M-03": 12.7,
+  "M-04": 7.2,
+  "M-05": 31.2,
+  "M-06": 6.5,
+  "M-07": 10.9,
+  "M-08": 9.2
+ },
+ "positivos_mes": {
+  "2026-01": 14.7,
+  "2026-02": 11.0,
+  "2026-03": 14.2,
+  "2026-04": 8.6,
+  "2026-05": 13.3,
+  "2026-06": 11.4
+ },
+ "bronze_temp_min_max": [
+  -40.0,
+  999.9
+ ],
+ "silver_temp_min_max": [
+  194.94,
+  229.38
+ ],
+ "bronze_vib_min": -1.0,
+ "silver_vib_min": 0.0,
+ "descriptivos": {
+  "Produccion_kg": {
+   "mean": 554.18,
+   "std": 78.41,
+   "min": 146.1,
+   "50%": 563.3,
+   "max": 703.4
+  },
+  "Defectuoso_kg": {
+   "mean": 19.35,
+   "std": 15.21,
+   "min": 1.5,
+   "50%": 15.2,
+   "max": 117.3
+  },
+  "tasa_defecto": {
+   "mean": 0.04,
+   "std": 0.03,
+   "min": 0.0,
+   "50%": 0.03,
+   "max": 0.18
+  },
+  "TiempoMuerto_min": {
+   "mean": 37.51,
+   "std": 42.35,
+   "min": 0.0,
+   "50%": 26.0,
+   "max": 350.0
+  },
+  "vibracion_mm_s_media": {
+   "mean": 2.03,
+   "std": 0.36,
+   "min": 1.92,
+   "50%": 1.95,
+   "max": 5.86
+  },
+  "temp_calentador_c_media": {
+   "mean": 210.07,
+   "std": 0.88,
+   "min": 202.93,
+   "50%": 210.01,
+   "max": 219.29
+  },
+  "tension_t1_cn_media": {
+   "mean": 28.05,
+   "std": 0.24,
+   "min": 27.72,
+   "50%": 28.01,
+   "max": 30.73
+  },
+  "presion_aire_bar_media": {
+   "mean": 3.49,
+   "std": 0.06,
+   "min": 2.96,
+   "50%": 3.5,
+   "max": 3.51
+  },
+  "velocidad_m_min_media": {
+   "mean": 899.52,
+   "std": 27.5,
+   "min": 851.41,
+   "50%": 899.88,
+   "max": 941.13
+  },
+  "consumo_kw_media": {
+   "mean": 85.13,
+   "std": 1.43,
+   "min": 82.53,
+   "50%": 85.04,
+   "max": 89.0
+  }
+ },
+ "corr_vib_defecto": 0.584,
+ "n_operadores": 24
+}
